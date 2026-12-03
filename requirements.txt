@@ -17,7 +17,7 @@ django-hijack==3.2.1
 -e git+https://github.com/openlibhums/django-mailgun.git@4f01799e01219e83d658f02c876764bf2260337e#egg=django_mailgun
 django-modeltranslation==0.18.11
 django-settings-export==1.2.1
-django-recaptcha==3.0.0
+django-recaptcha==4.1.0
 django-simple-math-captcha==2.0.1
 django-simple-history==3.10.1
 django-summernote==0.8.20.0
