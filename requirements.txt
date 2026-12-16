@@ -64,7 +64,7 @@ six==1.17.0
 sqlparse==0.6.1
 swapper==1.5.0
 tqdm==4.70.1
-ua-parser==0.16.1
+ua-parser==1.0.2
 # See #3736
 urllib3<2
 user-agents==2.2.0
