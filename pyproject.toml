@@ -18,7 +18,7 @@ dev = [
 
 [tool.ruff]
 line-length = 88 # Matches ruff and black formatting
-target-version = "py39"
+target-version = "py311"
 include = ["src/**/*.py"]
 exclude = [
     "src/__pycache__",
@@ -32,7 +32,7 @@ exclude = [
     "src/transform/cassius",
 ]
 [tool.tox]
-env_list = ["py39", "py310", "py311", "py312"]
+env_list = ["py311", "py312"]
 [tool.tox.testenv]
 commands = [
     "python src/manage.py test"
