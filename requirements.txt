@@ -29,7 +29,7 @@ Faker==40.69.0
 freezegun==1.5.5
 geoip2==4.8.0
 html2text==2017.10.4
-idna==2.7
+idna==3.22
 ipaddress==1.0.23
 iso639-lang==2.6.3
 django-ipware==7.0.1
