@@ -39,7 +39,7 @@ kitchen==1.2.6
 libsass==0.23.0
 lxml==6.2.1
 markdown
-maxminddb==2.5.1
+maxminddb==3.3.0
 mock
 mozilla-django-oidc==4.0.1
 openpyxl==3.1.5
