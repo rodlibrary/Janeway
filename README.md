@@ -1,4 +1,4 @@
-# Institutional Repository
+# Janeway
 Rod Library's fork of [Janeway](https://github.com/openlibhums/janeway), the open source publishing platform for journals, preprints, conference proceedings and books. Janeway is developed and maintained by the Open Library of Humanities, part of Birkbeck, University of London.
 
 Rod Library's version adds the [library.uni.edu](https://library.uni.edu/) look to Janeway's public pages:
