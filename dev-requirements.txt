@@ -1,7 +1,7 @@
 coverage
 ipdb
 python-wordpress-xmlrpc
-Sphinx==1.8.2
+Sphinx==1.8.6
 marshmallow
 freezegun
 snakeviz
