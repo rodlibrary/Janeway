@@ -155,3 +155,4 @@ jenkins/test-results
 jenkins/test_results
 
 src/file_editor
+!src/plugins/collection_sources/

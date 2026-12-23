@@ -7,6 +7,7 @@ Rod Library's version adds the [library.uni.edu](https://library.uni.edu/) look 
 - `src/templates/common/elements/rodlibrary_footer.html`: the Rod Library and UNI footer
 - `src/static/common/img/UNI-site-logo.png`: the UNI footer logo
 - `docs/mockups/rodlibrary/`: [screenshots of every public page](docs/mockups/rodlibrary/README.md) in each theme
+- `src/plugins/collection_sources/`: [Collection Sources](src/plugins/collection_sources/README.md), linking articles to the Digital Collections items they cite, with an in-page IIIF image viewer
 - `src/plugins/downloads_by_country/`: a [Downloads by Country](src/plugins/downloads_by_country/README.md) page with a world map of where readers are
 - `src/plugins/public_annotation/`: [public annotation](src/plugins/public_annotation/README.md) of article pages with Hypothesis, turned on per journal
 
@@ -122,6 +123,10 @@ Journals can let readers highlight and comment on article pages with Hypothesis.
 ### Usage by country
 
 Editors and Journal Managers can see where readers are in the back office under **Downloads by Country**. It shows a world map, a table and a CSV export, filtered by date, article, and downloads or views. Staff can also see every journal together at `https://<site>/plugins/downloads-by-country/`. Run `python3 manage.py install_plugins` once on each server to enable it. See the [plugin README](src/plugins/downloads_by_country/README.md) for details.
+
+### Digital Collections sources and images
+
+Editors can link an article to the Rod Library Digital Collections items it cites, under **Collection Sources** in the back office. Readers see the items under the article and can open zoomable images of any item with a IIIF manifest. Digital Collections reads the plugin's public feed to show "Cited in" on item pages. See the [plugin README](src/plugins/collection_sources/README.md).
 
 ### Routine maintenance
 
