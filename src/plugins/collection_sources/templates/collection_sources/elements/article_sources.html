@@ -1,0 +1,80 @@
+<section class="collection-sources" aria-labelledby="collection-sources-heading">
+    <style>
+        .collection-sources { margin: 2rem 0; padding: 1.25rem 1.5rem; border: 1px solid #ddd; border-left: 6px solid var(--uni-secondary, #ffb500); background: var(--uni-light, #f0eef1); }
+        .collection-sources h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+        .collection-sources ul { list-style: none; margin: 0; padding: 0; }
+        .collection-sources li { padding: 0.75rem 0; border-top: 1px solid #ddd; }
+        .collection-sources li:first-child { border-top: 0; }
+        .collection-sources a { color: var(--uni-dark, #2e1a47); text-decoration: underline; text-decoration-color: var(--uni-secondary, #ffb500); text-underline-offset: 0.15em; }
+        .collection-sources a:hover, .collection-sources a:focus { color: var(--uni-primary, #500778); }
+        .collection-sources .cs-title { font-weight: 700; }
+        .collection-sources .cs-note { display: block; font-size: 0.9rem; color: #555; }
+        .collection-sources .cs-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.35rem; font-size: 0.9rem; align-items: center; }
+        .collection-sources .cs-view { background: var(--uni-primary, #500778); color: #fff; border: 0; border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer; font: inherit; }
+        .collection-sources .cs-view:hover, .collection-sources .cs-view:focus { background: var(--uni-dark, #2e1a47); }
+        .collection-sources .cs-viewer { position: relative; height: 70vh; min-height: 420px; margin-top: 0.75rem; background: #fff; border: 1px solid #ccc; }
+        .collection-sources .cs-viewer[hidden] { display: none; }
+    </style>
+    <h2 id="collection-sources-heading">{{ heading }}</h2>
+    <ul>
+        {% for source in sources %}
+        <li>
+            <a class="cs-title" href="{{ source.record_url }}">{{ source.title }}</a>
+            {% if source.note %}<span class="cs-note">{{ source.note }}</span>{% endif %}
+            {% if source.manifest_url %}
+            <div class="cs-actions">
+                <button type="button" class="cs-view" aria-expanded="false" aria-controls="cs-viewer-{{ source.pk }}"
+                        data-manifest="{{ source.manifest_url }}">View images</button>
+                <a href="{{ source.manifest_url }}">IIIF manifest</a>
+            </div>
+            <div class="cs-viewer" id="cs-viewer-{{ source.pk }}" hidden aria-label="Image viewer for {{ source.title }}"></div>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% if has_viewer %}
+<script>
+(function () {
+    var miradorUrl = "{{ mirador_js|escapejs }}";
+    var loading = null;
+    function loadMirador() {
+        if (window.Mirador) { return Promise.resolve(window.Mirador); }
+        if (!loading) {
+            loading = new Promise(function (resolve, reject) {
+                var s = document.createElement("script");
+                s.src = miradorUrl;
+                s.onload = function () { resolve(window.Mirador); };
+                s.onerror = function () { loading = null; reject(new Error("Mirador did not load")); };
+                document.head.appendChild(s);
+            });
+        }
+        return loading;
+    }
+    document.querySelectorAll(".collection-sources .cs-view").forEach(function (button) {
+        button.addEventListener("click", function () {
+            var box = document.getElementById(button.getAttribute("aria-controls"));
+            var open = button.getAttribute("aria-expanded") === "true";
+            button.setAttribute("aria-expanded", open ? "false" : "true");
+            button.textContent = open ? "View images" : "Hide images";
+            box.hidden = open;
+            if (open || box.dataset.started) { return; }
+            box.dataset.started = "1";
+            box.textContent = "Loading the image viewer…";
+            loadMirador().then(function (Mirador) {
+                box.textContent = "";
+                Mirador.viewer({
+                    id: box.id,
+                    windows: [{ manifestId: button.dataset.manifest }],
+                    window: { allowClose: false, allowMaximize: false, allowFullscreen: true, sideBarOpen: false },
+                    workspaceControlPanel: { enabled: false }
+                });
+            }).catch(function () {
+                box.dataset.started = "";
+                box.textContent = "The image viewer couldn't load. Open the item in Digital Collections instead.";
+            });
+        });
+    });
+})();
+</script>
+{% endif %}

@@ -1,0 +1,39 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Collection Sources{% endblock %}
+{% block title-section %}Collection Sources{% endblock %}
+{% block title-sub %}Link articles to the Digital Collections items they cite{% endblock %}
+
+{% block breadcrumbs %}
+    {{ block.super }}
+    <li><a href="{% url 'core_manager_index' %}">Manager</a></li>
+    <li>Collection Sources</li>
+{% endblock %}
+
+{% block body %}
+<div class="box">
+    <div class="content">
+        <p>
+            Items you add appear under the article as “{{ heading }}”. Add an item's IIIF manifest and readers can
+            zoom into its images without leaving the article. Digital Collections lists the article on each item's
+            page once the article is published.
+        </p>
+        <table class="scroll">
+            <thead><tr><th>Article</th><th>Status</th><th>Published</th><th>Sources</th><th></th></tr></thead>
+            <tbody>
+            {% for article in articles %}
+                <tr>
+                    <td>{{ article.title|striptags }}</td>
+                    <td>{{ article.get_stage_display }}</td>
+                    <td>{{ article.date_published|date:"j M Y"|default:"–" }}</td>
+                    <td>{{ article.source_count }}</td>
+                    <td><a class="button tiny" href="{% url 'collection_sources_article' article.pk %}">Manage</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No articles yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

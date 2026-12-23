@@ -1,0 +1,64 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Collection Sources{% endblock %}
+{% block title-section %}Collection Sources{% endblock %}
+{% block title-sub %}{{ article.title|striptags }}{% endblock %}
+
+{% block breadcrumbs %}
+    {{ block.super }}
+    <li><a href="{% url 'core_manager_index' %}">Manager</a></li>
+    <li><a href="{% url 'collection_sources_index' %}">Collection Sources</a></li>
+    <li>Article {{ article.pk }}</li>
+{% endblock %}
+
+{% block body %}
+<div class="box">
+    <div class="title-area"><h2>Sources for this article</h2></div>
+    <div class="content">
+        {% if sources %}
+        <table class="scroll">
+            <thead><tr><th>Order</th><th>Item</th><th>Note</th><th>IIIF viewer</th><th></th></tr></thead>
+            <tbody>
+            {% for source in sources %}
+                <tr>
+                    <td>{{ source.order }}</td>
+                    <td><a href="{{ source.record_url }}">{{ source.title }}</a></td>
+                    <td>{{ source.note|default:"–" }}</td>
+                    <td>{% if source.manifest_url %}Yes{% else %}No{% endif %}</td>
+                    <td>
+                        <a class="button tiny" href="?edit={{ source.pk }}">Edit</a>
+                        <form method="POST" style="display:inline">
+                            {% csrf_token %}
+                            <button class="button tiny alert" name="delete" value="{{ source.pk }}">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No sources yet.</p>
+        {% endif %}
+        {% if article.stage == "Published" %}<p><a href="{{ article.url }}">View the article</a></p>{% endif %}
+    </div>
+</div>
+
+<div class="box">
+    <div class="title-area"><h2>{% if editing %}Edit “{{ editing.title }}”{% else %}Add a source{% endif %}</h2></div>
+    <div class="content">
+        <form method="POST">
+            {% csrf_token %}
+            {% if editing %}<input type="hidden" name="source_id" value="{{ editing.pk }}">{% endif %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+                {% for error in field.errors %}<p class="form-error is-visible">{{ error }}</p>{% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}<p class="form-error is-visible">{{ error }}</p>{% endfor %}
+            <button type="submit" class="button success">{% if editing %}Save changes{% else %}Add source{% endif %}</button>
+            {% if editing %}<a class="button secondary" href="{{ request.path }}">Cancel</a>{% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}
