@@ -510,4 +510,5 @@
     <script src="{% static "common/js/clipboard.js" %}"></script>
     <script src="{% static "common/js/reversable-links.js" %}"></script>
     <script src="{% static "common/js/text_readability.js" %}"></script>
+    {% hook 'article_js_block' %}
 {% endblock %}

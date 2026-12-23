@@ -1,0 +1,49 @@
+{% extends "admin/core/base.html" %}
+
+{% block title %}Public Annotation{% endblock %}
+{% block title-section %}Public Annotation{% endblock %}
+{% block title-sub %}Let readers highlight and comment on {{ request.journal.name }}'s article pages{% endblock %}
+
+{% block breadcrumbs %}
+    {{ block.super }}
+    <li><a href="{% url 'core_manager_index' %}">Manager</a></li>
+    <li>Public Annotation</li>
+{% endblock %}
+
+{% block body %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="box">
+        <div class="title-area"><h2>Hypothesis</h2></div>
+        <div class="content">
+            <p>
+                <a href="https://web.hypothes.is/">Hypothesis</a> adds a sidebar to each article page where
+                readers can highlight passages and add comments. Readers need a free Hypothesis account to
+                annotate. Annotations are stored by Hypothesis, not by Janeway.
+            </p>
+            <p>
+                Annotations are public unless a reader posts them in a private Hypothesis group. Instructors
+                can create a private group for a class and share its invitation link; members then see only
+                the group's notes.
+            </p>
+
+            <input type="checkbox" name="enable_hypothesis" id="enable_hypothesis" {% if settings.enabled %}checked{% endif %}>
+            <label for="enable_hypothesis">Turn on public annotation for this journal's articles</label>
+
+            <fieldset>
+                <legend>Show other readers' highlights</legend>
+                {% for value, label in highlight_choices.items %}
+                    <input type="radio" name="show_highlights" id="hl-{{ value }}" value="{{ value }}" {% if settings.show_highlights == value %}checked{% endif %}>
+                    <label for="hl-{{ value }}">{{ label }}</label><br>
+                {% endfor %}
+            </fieldset>
+
+            <p class="help-text">
+                Before turning this on, mention Hypothesis in the journal's privacy policy and decide who will
+                keep an eye on public annotations.
+            </p>
+            <button type="submit" class="button success">Save</button>
+        </div>
+    </div>
+</form>
+{% endblock %}
