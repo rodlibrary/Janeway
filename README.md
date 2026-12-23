@@ -20,6 +20,7 @@ Rod Library's version adds the [library.uni.edu](https://library.uni.edu/) look 
 - [Guide for reviewers](#guide-for-reviewers)
 - [Getting help](#getting-help)
 - [Developer information](#developer-information)
+- [Change log](#change-log)
 
 ---
 
@@ -229,7 +230,7 @@ If you need to stop partway, your draft is saved. Return to it from **Dashboard 
 ## Developer information
 
 ### Technology
-Janeway is written in Python (3.10+) and utilises the Django framework (4.2).
+Janeway is written in Python and uses the Django framework. Rod Library's copy needs Python 3.11 or later and runs Django 5.2.
 
 ### Installation instructions
 Developer installation [instructions are available in our documentation site](https://janeway.readthedocs.io/en/latest/dev/installation.html).
@@ -266,3 +267,47 @@ All upstream releases are listed on the [releases](https://github.com/openlibhum
 
 ### Geolocation
 Janeway includes GeoLite2 data created by MaxMind, available from [https://www.maxmind.com](https://www.maxmind.com)
+
+---
+
+## Change log
+
+Changes to Rod Library's copy of Janeway, newest first. Each entry links to its pull request. For changes to upstream Janeway, see its [releases](https://github.com/openlibhums/janeway/releases).
+
+### 2026-12-23
+
+- **Collection Sources plugin**: editors link an article to the Rod Library Digital Collections items it cites. Readers see the items under the article and can open zoomable images (Mirador) of any item with a IIIF manifest. A public feed lets Digital Collections show "Cited in" on item pages ([#40](https://github.com/rodlibrary/Janeway/pull/40)).
+- **Public Annotation plugin**: readers can highlight and comment on article pages with Hypothesis, turned on per journal by editors or journal managers. Replaces OLH's annotators plugin, which didn't work in the material theme and didn't meet our security requirements in testing. The material theme gained the `article_js_block` hook the other themes already had ([#39](https://github.com/rodlibrary/Janeway/pull/39)).
+- Upgrade fixes for Django 5.2 and a Django REST framework security update ([#33](https://github.com/rodlibrary/Janeway/pull/33)).
+- Dependency updates: more-itertools, mozilla-django-oidc, chardet, python-docx, colorlog ([#34](https://github.com/rodlibrary/Janeway/pull/34), [#35](https://github.com/rodlibrary/Janeway/pull/35), [#36](https://github.com/rodlibrary/Janeway/pull/36), [#37](https://github.com/rodlibrary/Janeway/pull/37), [#38](https://github.com/rodlibrary/Janeway/pull/38)).
+
+### 2026-12-22
+
+- **Django 4.2 → 5.2** ([#29](https://github.com/rodlibrary/Janeway/pull/29)).
+- Dependency updates: django-modeltranslation, django-ipware, Sphinx, MarkupSafe, docs and dev tooling ([#26](https://github.com/rodlibrary/Janeway/pull/26), [#27](https://github.com/rodlibrary/Janeway/pull/27), [#28](https://github.com/rodlibrary/Janeway/pull/28), [#30](https://github.com/rodlibrary/Janeway/pull/30), [#32](https://github.com/rodlibrary/Janeway/pull/32)).
+
+### 2026-12-19
+
+- Dependency updates: ten pip packages to their latest Django 4.2-compatible releases ([#31](https://github.com/rodlibrary/Janeway/pull/31)).
+
+### 2026-12-17
+
+- **Security**: Pillow 10.2.0 → 13.0.0 and idna 2.7 → 3.22 ([#22](https://github.com/rodlibrary/Janeway/pull/22), [#23](https://github.com/rodlibrary/Janeway/pull/23)).
+- **Python 3.11 or later** required; end-of-life Python 3.10 dropped from CI. Dependabot holds back Django 5-only updates until the Django upgrade ([#23](https://github.com/rodlibrary/Janeway/pull/23), [#25](https://github.com/rodlibrary/Janeway/pull/25)).
+- Dependency updates and fixes to keep `main` installable: Docker Python image, maxminddb, django-countries, Pillow, pytz and others ([#16](https://github.com/rodlibrary/Janeway/pull/16), [#17](https://github.com/rodlibrary/Janeway/pull/17), [#18](https://github.com/rodlibrary/Janeway/pull/18), [#19](https://github.com/rodlibrary/Janeway/pull/19), [#20](https://github.com/rodlibrary/Janeway/pull/20), [#21](https://github.com/rodlibrary/Janeway/pull/21), [#24](https://github.com/rodlibrary/Janeway/pull/24)).
+
+### 2026-12-16
+
+- End-of-life Python 3.9 dropped from CI ([#14](https://github.com/rodlibrary/Janeway/pull/14)).
+- Dependency updates: GitHub Actions, 21 pip packages, django-recaptcha, django-tinymce, faker, ua-parser, ruff and the Docker Python image, plus a fix for the conflicts they caused ([#5](https://github.com/rodlibrary/Janeway/pull/5), [#6](https://github.com/rodlibrary/Janeway/pull/6), [#7](https://github.com/rodlibrary/Janeway/pull/7), [#8](https://github.com/rodlibrary/Janeway/pull/8), [#9](https://github.com/rodlibrary/Janeway/pull/9), [#10](https://github.com/rodlibrary/Janeway/pull/10), [#11](https://github.com/rodlibrary/Janeway/pull/11), [#12](https://github.com/rodlibrary/Janeway/pull/12), [#13](https://github.com/rodlibrary/Janeway/pull/13), [#15](https://github.com/rodlibrary/Janeway/pull/15)).
+
+### 2026-12-03
+
+- Dependabot set up for pip, Docker and GitHub Actions; GitHub Actions workflows hardened ([#4](https://github.com/rodlibrary/Janeway/pull/4)).
+
+### 2026-11-25
+
+- **Downloads by Country plugin**: a back-office world map, table and CSV export of article downloads and views by country ([#3](https://github.com/rodlibrary/Janeway/pull/3)).
+- Theme mockups for review in `docs/mockups/`, fixes to the Rod Library styling, and this README's guides for administrators, editors, submitters and reviewers ([#2](https://github.com/rodlibrary/Janeway/pull/2)).
+- **Rod Library look**: library.uni.edu colours, fonts and header styles, and the Rod Library and UNI footer with a self-hosted UNI logo, in the OLH, clean and material themes ([#1](https://github.com/rodlibrary/Janeway/pull/1)).
+- Imported Janeway from [openlibhums/janeway](https://github.com/openlibhums/janeway) at commit `7492522`.
