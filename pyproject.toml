@@ -38,7 +38,7 @@ commands = [
     "python src/manage.py test"
 ]
 [tool.tox.testenv.deps]
-list = ["Django==4.2", "file:requirements.txt"]
+list = ["Django==5.2.20", "file:requirements.txt"]
 
 [tool.ruff.format]
 quote-style = "double"

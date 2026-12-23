@@ -10,6 +10,7 @@ from django.shortcuts import reverse
 from django.test import Client, TestCase, override_settings
 from django.template.loader import get_template
 from django.utils import timezone
+from datetime import timezone as dt_timezone
 
 from core import models as core_models
 from core import views as core_views
@@ -891,8 +892,8 @@ class ControlledAffiliationDisplayTests(CoreViewTestsWithData):
             organization=org,
             title="Reader",
             department="English",
-            start=timezone.datetime(2010, 5, 5, tzinfo=timezone.utc),
-            end=timezone.datetime(2016, 10, 15, tzinfo=timezone.utc),
+            start=timezone.datetime(2010, 5, 5, tzinfo=dt_timezone.utc),
+            end=timezone.datetime(2016, 10, 15, tzinfo=dt_timezone.utc),
         )
         context = {
             "affiliation": affil,
@@ -1033,7 +1034,7 @@ class ControlledAffiliationDisplayTests(CoreViewTestsWithData):
         affil = core_models.ControlledAffiliation.objects.create(
             account=self.user,
             title="Independent scholar",
-            start=timezone.datetime(2010, 5, 5, tzinfo=timezone.utc),
+            start=timezone.datetime(2010, 5, 5, tzinfo=dt_timezone.utc),
         )
         context = {
             "affiliation": affil,
@@ -1050,7 +1051,7 @@ class ControlledAffiliationDisplayTests(CoreViewTestsWithData):
         affil = core_models.ControlledAffiliation.objects.create(
             account=self.user,
             title="Independent scholar",
-            end=timezone.datetime(2016, 10, 15, tzinfo=timezone.utc),
+            end=timezone.datetime(2016, 10, 15, tzinfo=dt_timezone.utc),
         )
         context = {
             "affiliation": affil,

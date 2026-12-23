@@ -718,8 +718,8 @@ class DynamicChoiceField(models.CharField):
 
     def formfield(self, *args, **kwargs):
         form_element = super().formfield(**kwargs)
-        for choice in self.dynamic_choices:
-            form_element.choices.append(choice)
+        # Django 5 wraps choices in a lazy iterator, so rebuild the list
+        form_element.choices = [*form_element.choices, *self.dynamic_choices]
         return form_element
 
     def validate(self, value, model_instance):

@@ -4,12 +4,12 @@ from urllib.parse import (
     urlencode,
     parse_qsl,
 )
-from datetime import datetime
+from datetime import datetime, timezone as dt_timezone
 
 from dateutil import parser as date_parser
 from django.views.generic.list import BaseListView
 from django.views.generic.base import View, TemplateResponseMixin
-from django.utils.timezone import make_aware, utc
+from django.utils.timezone import make_aware
 
 from api.oai import exceptions
 from utils.http import allow_mutating_GET
@@ -156,7 +156,7 @@ class OAIDateFilterMixin(OAIPaginationMixin):
                         hour=23,
                         minute=59,
                         second=59,
-                        tzinfo=utc,
+                        tzinfo=dt_timezone.utc,
                     )
 
                 qs = qs.filter(date_published__lte=until_date)
