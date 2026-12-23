@@ -33,7 +33,7 @@ idna==3.22
 ipaddress==1.0.23
 iso639-lang==2.6.3
 django-ipware==9.0.1
-more-itertools==10.8.0
+more-itertools==11.2.1
 jsmin==3.0.1
 kitchen==1.2.6
 libsass==0.23.0
