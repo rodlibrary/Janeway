@@ -8,6 +8,7 @@ Rod Library's version adds the [library.uni.edu](https://library.uni.edu/) look 
 - `src/static/common/img/UNI-site-logo.png`: the UNI footer logo
 - `docs/mockups/rodlibrary/`: [screenshots of every public page](docs/mockups/rodlibrary/README.md) in each theme
 - `src/plugins/downloads_by_country/`: a [Downloads by Country](src/plugins/downloads_by_country/README.md) page with a world map of where readers are
+- `src/plugins/public_annotation/`: [public annotation](src/plugins/public_annotation/README.md) of article pages with Hypothesis, turned on per journal
 
 ## Contents
 
@@ -113,6 +114,10 @@ After changing static files on the server, run `python3 manage.py collectstatic`
 - **Add an account:** **Manager → Enrol Users** to give a role to someone who already has an account, or **Manager → Add user** (`/<journal>/manager/user/add/`) to create a new account.
 - **Change roles:** **Manager → Enrolled Users**, then edit the person's roles.
 - **People can register themselves** at `/<journal>/register/step/1/`. New accounts start with the Author role only.
+
+### Public annotation
+
+Journals can let readers highlight and comment on article pages with Hypothesis. An editor or journal manager turns it on in **Manager → Plugins → Public Annotation**. It is off by default. See the [plugin README](src/plugins/public_annotation/README.md), including how instructors can use private Hypothesis groups as class reading groups.
 
 ### Usage by country
 

@@ -1,0 +1,24 @@
+[
+  {
+    "group": {"name": "plugin:public_annotation"},
+    "setting": {
+      "description": "Lets readers highlight and comment on this journal's article pages with Hypothesis.",
+      "is_translatable": false,
+      "name": "enable_hypothesis",
+      "pretty_name": "Enable public annotation (Hypothesis)",
+      "type": "boolean"
+    },
+    "value": {"default": ""}
+  },
+  {
+    "group": {"name": "plugin:public_annotation"},
+    "setting": {
+      "description": "Whether readers see others' highlights straight away (always) or only after opening the annotation sidebar (whenSidebarOpen).",
+      "is_translatable": false,
+      "name": "hypothesis_show_highlights",
+      "pretty_name": "Show highlights",
+      "type": "char"
+    },
+    "value": {"default": "whenSidebarOpen"}
+  }
+]
