@@ -1471,9 +1471,10 @@ class File(AbstractLastModifiedModel):
             self.text.update_contents(preprocessed_text)
             indexed = True
         else:
+            # `file` is the reverse side of File.text; Django 5.2 rejects it
+            # in create(), and the link is made by setting self.text below.
             file_text_obj = FileTextModel.objects.create(
                 contents=preprocessed_text,
-                file=self,
             )
             self.text = file_text_obj
             if save:

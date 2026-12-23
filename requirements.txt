@@ -19,10 +19,10 @@ django-modeltranslation==0.18.13
 django-settings-export==1.2.1
 django-recaptcha==4.1.0
 django-simple-math-captcha==2.0.1
-django-simple-history==3.12.0
+django-simple-history==3.13.0
 django-summernote==0.8.20.0
 django-tinymce==5.0.0
-djangorestframework==3.17.2
+djangorestframework==3.18.3
 -e git+https://github.com/openlibhums/django-dynamicsites@f439c524cf964d957a75fbec4b23ad03a9a5d159#egg=dynamicsites
 -e git+https://github.com/openlibhums/ebooklib@b7005c57602eeea06358ac569a4cf52c630a32ef#egg=ebooklib
 Faker==40.83.0

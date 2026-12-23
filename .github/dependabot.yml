@@ -18,8 +18,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    # Hold until the Django 5.2 upgrade; each newer release breaks `pip install`
-    # on main (see #15 and #24). Remove these when Django moves to 5.2.
+    # Django is on 5.2 (#29), so the Django-5.1+ holds were removed.
     ignore:
       # 1.6 pins urllib3==1.26.16 and 1.7+ needs urllib3>=2; we pin urllib3<2 (#3736).
       - dependency-name: "crossrefapi"
@@ -27,12 +26,7 @@ updates:
       # geoip2 4.x requires maxminddb<3.
       - dependency-name: "maxminddb"
         versions: [">=3"]
-      # These releases need Django >=5.1.
-      - dependency-name: "djangorestframework"
-        versions: [">=3.18"]
-      - dependency-name: "django-simple-history"
-        versions: [">=3.13"]
-      # 0.19.x adds a cms schema migration; 0.19.19+ needs Django >=5.1.
+      # 0.19.x adds a cms schema migration; upgrade deliberately, not via Dependabot.
       - dependency-name: "django-modeltranslation"
         versions: [">=0.19"]
     groups:
