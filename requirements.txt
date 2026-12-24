@@ -27,8 +27,8 @@ djangorestframework==3.18.3
 -e git+https://github.com/openlibhums/ebooklib@b7005c57602eeea06358ac569a4cf52c630a32ef#egg=ebooklib
 Faker==40.83.0
 freezegun==1.5.5
-geoip2==5.4.0
-html2text==2017.10.4
+geoip2==4.8.1
+html2text==2025.4.15
 idna==3.22
 ipaddress==1.0.23
 iso639-lang==2.6.3
