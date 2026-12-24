@@ -49,7 +49,7 @@ pdfkit==1.0.0
 pdfminer.six
 psycopg2-binary==2.9.13
 pyasn1==0.6.5
-pycparser==2.23
+pycparser==3.12
 PyJWT==2.15.1
 Pillow==13.0.0
 python-crontab==2.7.1
