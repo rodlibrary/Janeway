@@ -3,7 +3,7 @@ bleach-allowlist==1.0.3
 boto==2.49.0
 bs4==0.0.2
 colorlog==6.12.0
-chardet==7.7.0
+chardet==7.8.0
 crossrefapi==1.5.0
 Django==5.2.20
 django-bleach==3.1.0
