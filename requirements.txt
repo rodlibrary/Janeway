@@ -27,7 +27,7 @@ djangorestframework==3.18.3
 -e git+https://github.com/openlibhums/ebooklib@b7005c57602eeea06358ac569a4cf52c630a32ef#egg=ebooklib
 Faker==40.83.0
 freezegun==1.5.5
-geoip2==4.8.1
+geoip2==5.4.0
 html2text==2025.4.15
 idna==3.22
 ipaddress==1.0.23
@@ -39,7 +39,7 @@ kitchen==1.2.6
 libsass==0.23.0
 lxml==6.2.1
 markdown
-maxminddb==2.8.2
+maxminddb==3.3.0
 mock
 mozilla-django-oidc==5.0.2
 openpyxl==3.1.5
